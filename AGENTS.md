@@ -27,6 +27,19 @@ AI writing based on style alone.
 10. **Kinderwelt principle.** Keep a runnable baseline at all times. Add regression tests with each increment, preserve reproducibility, record exact commands and failures, and document release limitations.
 11. **Secret metadata inventory.** For every password, secret, API key or credential introduced, reused, rotated or retired, maintain `docs/SECRET_INVENTORY.md`: purpose, authoritative storage location/reference, creation/last-change dates with timezone and precision, evidence, responsible owner (if known), consumers and refresh/rotation procedure. Record unknown dates or creation methods as unknown; distinguish provider-side key creation from Key Vault storage/version timestamps. Record deployment reuse as reuse, not new creation. Never document values, password hashes, tokens, recovery codes or credential-bearing URLs in Git, chat, logs or examples; inventory metadata only. Keep future changes to this inventory with the corresponding implementation or setup change.
 
+## Review steps
+Two review steps are defined as files, so every agent can follow them, not only
+Claude Code. Both are adapted from PAAD (https://github.com/Ovid/paad, MIT).
+- **Before implementing** a new or changed work order or protocol: follow
+  `.claude/skills/workorder-pushback/SKILL.md` and settle its findings with the owner.
+  Skip it only if the owner says so.
+- **Before presenting** a conclusion, model choice or causal statement (README results,
+  management summaries, PR summaries of results): follow `.claude/skills/rethink/SKILL.md`.
+- **Security findings stay out of Git.** The repository is public. Findings that would
+  help an attacker go only to `reviews/security/` (ignored by Git), never into
+  committed files, commit messages, PRs or issues. Committed text states the
+  requirement, not the weakness.
+
 ## Definition of Done per PR
 - Small scoped change; documented input/output contract and provenance impact.
 - Deterministic tests for new functionality; old tests remain green locally (or limitation recorded).

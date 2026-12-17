@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 artifacts/
 .aas-workspace/
+
+# Security review findings stay local (AGENTS.md, Review steps)
+reviews/security/
